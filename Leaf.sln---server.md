@@ -5,5 +5,6 @@
     * `cd ~/documents`
     * `openssl req -nodes -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 3650 -subj "/CN=urn:leaf:issuer:leaf.uiowa.edu"`
     * `openssl pkcs12 -in cert.pem -inkey key.pem -export -out leaf.pfx -password pass:CCOMIT`
+  * Then I moved the three generated files from Documents to a new jwt folder in the solution folder
 * appsettings.json
   * I don't have a REDCap token, so I set Export/REDCap/Enabled and Import/REDCap/Enabled to false
