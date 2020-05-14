@@ -24,3 +24,26 @@ The .sln is for the api, not the UI.
     "FieldEncounterDischargeDate": "END_DATE"
   },
 ```
+* Program.cs
+  * Added this logic to create the required environment vars:
+```C#
+#if DEBUG
+        private static void SetEnvironmentVars()
+        {
+            var apiRoot = @"C:\Git\Leaf\src\server\API";
+            SetEnvironmentVar(Config.Logging.Directory, Path.Combine(apiRoot, "Logs"));
+            SetEnvironmentVar("LEAF_JWT_CERT", @"C:\Git\Leaf\src\server\jwt\cert.pem");
+            SetEnvironmentVar("LEAF_JWT_KEY", @"C:\Git\Leaf\src\server\jwt\leaf.pfx");
+            SetEnvironmentVar("LEAF_JWT_KEY_PW", @"CCOMIT");
+            SetEnvironmentVar("LEAF_APP_DB", @"Data Source=HC-ICTSSQLSBS1;Initial Catalog=Leaf;Integrated Security=SSPI;");
+            SetEnvironmentVar("LEAF_CLIN_DB", @"Data Source=HC-ICTSSQLSBS1;Initial Catalog=I2B2Build;Integrated Security=SSPI;");
+        }
+
+        private static void SetEnvironmentVar(string varName, string valueIfMissing, bool force = true)
+        {
+            if (force || (Environment.GetEnvironmentVariable(varName) == null))
+                Environment.SetEnvironmentVariable(varName, valueIfMissing);
+        }
+#endif
+```
+
