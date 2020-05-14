@@ -8,7 +8,7 @@ The .sln is for the api, not the UI.
     * `openssl req -nodes -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 3650 -subj "/CN=urn:leaf:issuer:leaf.uiowa.edu"`
     * `openssl pkcs12 -in cert.pem -inkey key.pem -export -out leaf.pfx -password pass:CCOMIT`
   * Then I moved the three generated files from Documents to a new jwt folder in the solution folder
-* appsettings.json
+* **appsettings.json**
   * https://github.com/uwrit/leaf/blob/master/docs/deploy/app/README.md#configuring-the-appsettingsjson-file
   * Set Jwt/Issuer to `urn:leaf:issuer:leaf.uiowa.edu`
   * I don't have a REDCap token, so I set Export/REDCap/Enabled and Import/REDCap/Enabled to `false`
@@ -24,7 +24,7 @@ The .sln is for the api, not the UI.
     "FieldEncounterDischargeDate": "END_DATE"
   },
 ```
-* Program.cs
+* **Program.cs**
   * Added this logic to create the required environment vars:
 ```C#
 #if DEBUG
@@ -46,4 +46,5 @@ The .sln is for the api, not the UI.
         }
 #endif
 ```
-
+* **launchSettings.json **
+  * I changed the two `applicationUrl` values to `http://localhost:5001/` but I don't think that was necessary.
