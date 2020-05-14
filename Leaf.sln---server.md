@@ -46,5 +46,5 @@ The .sln is for the api, not the UI.
         }
 #endif
 ```
-* **launchSettings.json **
+* **launchSettings.json**
   * I changed the two `applicationUrl` values to `http://localhost:5001/` but I don't think that was necessary.
