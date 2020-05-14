@@ -7,4 +7,18 @@
     * `openssl pkcs12 -in cert.pem -inkey key.pem -export -out leaf.pfx -password pass:CCOMIT`
   * Then I moved the three generated files from Documents to a new jwt folder in the solution folder
 * appsettings.json
-  * I don't have a REDCap token, so I set Export/REDCap/Enabled and Import/REDCap/Enabled to false
+  * https://github.com/uwrit/leaf/blob/master/docs/deploy/app/README.md#configuring-the-appsettingsjson-file
+  * Set Jwt/Issuer to `urn:leaf:issuer:leaf.uiowa.edu`
+  * I don't have a REDCap token, so I set Export/REDCap/Enabled and Import/REDCap/Enabled to `false`
+  * Changed `Compiler` settings to match the i2b2 template provided in the readme linked above.  Only difference is that our i2b2 uses i2b2 as the schema name rather than dbo.
+```JSON
+  "Compiler": {
+    "Alias": "@",
+    "SetPerson": "I2B2.PATIENT_DIMENSION",
+    "SetEncounter": "I2B2.VISIT_DIMENSION",
+    "FieldPersonId": "PATIENT_NUM",
+    "FieldEncounterId": "ENCOUNTER_NUM",
+    "FieldEncounterAdmitDate": "START_DATE",
+    "FieldEncounterDischargeDate": "END_DATE"
+  },
+```
