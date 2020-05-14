@@ -1,3 +1,5 @@
+The .sln is for the api, not the client.
+
 * Located in "C:\Git\Leaf\src\server\Leaf.sln"
 * It requires .NET Core 2.2, which I had to download: https://dotnet.microsoft.com/download/dotnet-core/2.2
 * I had to create JWT tokens per https://github.com/uwrit/leaf/blob/master/docs/deploy/app/README.md#creating-a-jwt-signing-key
